@@ -26,13 +26,13 @@ jobs:
           node-version: '26'
       - name: Read GitHub Pages configuration
         id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
       - name: Build the portfolio
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
         run: node build.mjs
       - name: Upload the static site
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
@@ -48,4 +48,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
