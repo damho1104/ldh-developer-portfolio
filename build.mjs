@@ -9,7 +9,7 @@ const renderText = (value) => String(value).replace(/[&<>"']/g, (character) => (
 const groups = [
   {
     id: 'work', path: 'work/', title: '실무 프로젝트', indexId: 'work-cases', indexLabel: '실무 프로젝트 요약',
-    homeExample: ['C사 IoT 플랫폼', '실물 장비 없이 26개 결함 지점의 재현 조건을 선택하는 가상 기기 QA 환경을 만들었습니다.'],
+    homeExample: ['C사 IoT 플랫폼', '기기 연동 서비스 4종을 운영하고, 가상 기기로 펌웨어 변경과 통신 실패를 재현하는 QA 환경을 만들었습니다.'],
     description: '이담호의 실무 프로젝트. C사 IoT 플랫폼, 의료 SaaS 플랫폼, 사내 개발망·AWS 접속 체계 개편, 사내 AI 운영 플랫폼.'
   },
   {
@@ -26,7 +26,7 @@ const groups = [
 
 const home = {
   id: 'home', path: '', title: '홈',
-  description: '백엔드 · 플랫폼 엔지니어 이담호의 실무 프로젝트, 개인 프로젝트, 오픈소스 기여.'
+  description: '백엔드 · 플랫폼 엔지니어 이담호. IoT 백엔드, 의료 SaaS, AWS 개발망, 운영 자동화 프로젝트와 오픈소스 기여.'
 };
 const pages = [home, ...groups];
 
@@ -86,7 +86,7 @@ function diagram(id, { title, nodes, key, anchor, branch: secondary }) {
 
 function facts(entries, className) {
   return `<dl class="${className}">${entries.map(([label, value]) =>
-    `<div><dt>${label}</dt><dd>${renderText(value)}</dd></div>`).join('')}</dl>`;
+    `<div><dt>${renderText(label)}</dt><dd>${renderText(value)}</dd></div>`).join('')}</dl>`;
 }
 
 function workstream(item) {
@@ -107,8 +107,8 @@ function workstream(item) {
 
 function projectEvidence(p, root) {
   if (p.example) {
-    const { title, intro, rows } = p.example;
-    return `<section class="evidence">
+    const { anchor, title, intro, rows } = p.example;
+    return `<section class="evidence"${anchor ? ` id="${renderText(anchor)}"` : ''}>
       <h4>${renderText(title)}</h4>
       ${intro ? `<p>${renderText(intro)}</p>` : ''}
       ${facts(rows, 'evidence-rows')}
@@ -188,6 +188,10 @@ function project(p, indexId, root) {
       <div class="project-notes project-brief">
         ${facts(brief, 'facts')}
       </div>
+      ${p.stack ? `<section class="project-stack" aria-labelledby="${id}-stack-title">
+        <h4 id="${id}-stack-title">기술과 쓰임</h4>
+        ${facts(p.stack, 'stack-list')}
+      </section>` : ''}
       ${diagram(id, p.diagram)}
       <div class="project-notes">
         ${facts(isContribution ? [['효과', p.advantage], ['적용 범위', p.drawback]] : [['장점', p.advantage], ['제약', p.drawback]], 'tradeoffs')}
@@ -234,7 +238,12 @@ function homePage() {
     <section class="home-intro" id="home" aria-labelledby="home-title">
       <h1 id="home-title">이담호</h1>
       <p class="home-role">백엔드 · 플랫폼 엔지니어</p>
-      <p>기기와 서비스 사이의 데이터 흐름을 설계하고, 운영에서 생기는 문제를 추적해 개선합니다.</p>
+      <p class="home-summary"><strong>Kotlin과 Spring WebFlux</strong>로 IoT 기기 연동 백엔드와 의료 SaaS를 개발해 왔습니다. AWS 개발망 접속을 정비하고 반복 운영 작업을 자동화했습니다. 장애가 나면 로그와 이벤트를 따라 원인을 좁히고, 같은 조건에서 수정 결과를 확인합니다.</p>
+      <ul class="home-achievements" aria-label="실무 성과">
+        <li><strong><a href="./work/#iot-query-performance" aria-label="IoT 일간 조회 p95 81% 단축 상세">81%</a></strong><span>IoT 일간 조회 p95 단축<small>QA에서 98.4ms → 18.9ms</small></span></li>
+        <li><strong>26개</strong><span>가상 기기 QA에서<br> 재현 가능한 결함 지점</span></li>
+        <li><strong>33건</strong><span>배정된 QA 결함 모두 종결<small>2026년 9월까지 QA 인계 17회차 참여</small></span></li>
+      </ul>
     </section>
     <nav class="home-destinations" aria-label="포트폴리오 둘러보기">
       <ul>
