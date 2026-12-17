@@ -451,7 +451,6 @@ body:not(:has(.project:target, .project :target)) .project-group > .project:firs
   .shell { width: calc(100% - 30px); }
   .home-achievements { grid-template-columns: 1fr; gap: 7px; }
   .home-achievements li { grid-template-columns: 4rem minmax(0, 1fr); align-items: baseline; gap: 8px; }
-  .home-achievements br { display: none; }
   .contribution-page .profile-summary,
   .contribution-page .profile-nav a:not(:last-child) span { display: none; }
   .contribution-page .profile-rail { padding-bottom: 11px; margin-bottom: 17px; }
